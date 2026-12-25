@@ -1,4 +1,4 @@
-package ru.samsung.gamestudio;
+package ru.samsung.studio;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -25,11 +25,13 @@ public class Bird {
         frameCounter = 0;
 
         framesArray = new Texture[]{
-                new Texture("birdTiles/bird0.png"),
-                new Texture("birdTiles/bird1.png"),
-                new Texture("birdTiles/bird2.png"),
-                new Texture("birdTiles/bird1.png"),
+            new Texture("BirdTiles/frame-1.png"),
+            new Texture("BirdTiles/frame-2.png"),
+            new Texture("BirdTiles/frame-3.png"),
+            new Texture("BirdTiles/frame-2.png"),
         };
+
+
     }
 
     public void onClick() {
@@ -47,15 +49,14 @@ public class Bird {
         } else {
             y -= speed;
         }
-        // теперь птичка не улетает за границы экрана
+
         if (y < 0) {
             y = 0;
         }
         if (y + height > MyGdxGame.SCR_HEIGHT) {
-            y = MyGdxGame.SCR_HEIGHT - height; // Не улетаем выше потолка
+            y = MyGdxGame.SCR_HEIGHT - height;
             jump = false;
         }
-
     }
 
     public void draw(Batch batch) {
@@ -74,4 +75,11 @@ public class Bird {
             texture.dispose();
         }
     }
+
+    public int getX() { return x; }
+    public int getY() { return y; }
+    public int getWidth() { return width; }
+    public int getHeight() { return height; }
+
+
 }

@@ -1,4 +1,4 @@
-package ru.samsung.gamestudio;
+package ru.samsung.studio;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.OrthographicCamera;
